@@ -3,123 +3,133 @@
 @tailwind utilities;
 
 :root {
-  --bg: 252 252 250;
-  --fg: 10 14 20;
-  --muted: 80 90 104;
-  --line: 218 224 232;
-  --accent: 29 78 216;
+  color-scheme: light;
+  --paper: #f8f7f4;
+  --ink: #252522;
+  --quiet: #6e6c65;
+  --line: #d9d7d0;
+  --link: #3e4e67;
+  --focus: #2458ad;
 }
 
-html {
-  scroll-behavior: smooth;
+@media (prefers-color-scheme: dark) {
+  :root {
+    color-scheme: dark;
+    --paper: #171717;
+    --ink: #eeeeea;
+    --quiet: #a5a39c;
+    --line: #3b3b37;
+    --link: #b4c7e8;
+    --focus: #b4c7e8;
+  }
 }
 
+html { min-height: 100%; }
 body {
+  margin: 0;
   min-height: 100dvh;
-  color: rgb(var(--fg));
-  background: rgb(var(--bg));
-  text-rendering: optimizeLegibility;
+  background: var(--paper);
+  color: var(--ink);
+  font-family: Arial, Helvetica, sans-serif;
+  font-size: 16px;
+  line-height: 1.65;
   -webkit-font-smoothing: antialiased;
-  -moz-osx-font-smoothing: grayscale;
+  text-rendering: optimizeLegibility;
 }
 
-* {
-  border-color: rgb(var(--line));
-}
+a { color: var(--link); text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 0.2em; }
+a:hover { color: var(--ink); text-decoration-thickness: 2px; }
+a:focus-visible { outline: 2px solid var(--focus); outline-offset: 5px; border-radius: 2px; }
+::selection { background: var(--ink); color: var(--paper); }
 
-::selection {
-  background: rgb(var(--accent));
-  color: white;
+/* The landing page is intentionally only a name and two groups of links. */
+.index-page {
+  width: min(100% - 48px, 420px);
+  margin-inline: auto;
+  padding-block: clamp(72px, 23vh, 260px) 72px;
+  min-height: 100dvh;
 }
+.index-name {
+  margin: 0 0 28px;
+  font-size: clamp(25px, 4vw, 31px);
+  font-weight: 500;
+  letter-spacing: -0.045em;
+  line-height: 1.2;
+}
+.index-nav { display: grid; gap: 26px; }
+.index-links {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  display: grid;
+  gap: 9px;
+}
+.index-link {
+  display: inline-flex;
+  align-items: baseline;
+  gap: 0.3em;
+  min-height: 30px;
+  padding: 2px 0;
+  font-size: 17px;
+  font-weight: 400;
+  line-height: 1.55;
+  color: var(--ink);
+  text-decoration-color: color-mix(in srgb, var(--quiet) 52%, transparent);
+}
+.index-link:hover { color: var(--link); text-decoration-color: currentColor; }
+.external-mark { display: inline-block; margin-left: 0.3em; font-size: 0.74em; color: var(--quiet); text-decoration: none; }
 
-.text-balance {
+/* Interior pages use the same paper, typography and simple reading column. */
+.reading-page {
+  width: min(100% - 48px, 620px);
+  margin-inline: auto;
+  padding-block: clamp(44px, 10vh, 112px) 100px;
+}
+.back-nav { margin-bottom: 40px; font-size: 14px; }
+.back-link { color: var(--quiet); text-decoration: none; }
+.back-link:hover { color: var(--ink); text-decoration: underline; }
+.back-link span { margin-right: 3px; }
+.page-title {
+  margin: 0 0 25px;
+  font-size: clamp(32px, 7vw, 46px);
+  font-weight: 500;
+  letter-spacing: -0.045em;
+  line-height: 1.12;
   text-wrap: balance;
 }
+.prose { overflow-wrap: break-word; font-size: 16px; }
+.prose p { margin: 0 0 19px; }
+.prose .lead { font-size: 19px; letter-spacing: -0.018em; line-height: 1.55; }
+.prose .muted { color: var(--quiet); font-size: 14px; }
+.prose h2 { margin: 38px 0 13px; font-size: 19px; font-weight: 600; line-height: 1.35; letter-spacing: -0.025em; }
+.prose h3 { margin: 0 0 3px; font-size: 17px; font-weight: 500; line-height: 1.4; }
+.prose ul:not(.entry-list) { list-style: disc; padding-left: 22px; margin: 0 0 20px; }
+.prose li + li { margin-top: 6px; }
+.prose .entry-list { list-style: none; padding: 0; margin: 8px 0 25px; }
+.prose .entry-list li { padding: 16px 0; margin: 0; border-bottom: 1px solid var(--line); }
+.prose .entry-list li:first-child { border-top: 1px solid var(--line); }
+.prose .entry-list p { margin: 3px 0 0; }
+.prose .entry-list .muted { margin-top: 5px; }
+.prose .entry-list a { color: var(--ink); }
+.prose .entry-list a:hover { color: var(--link); }
+.prose .portrait { margin: 32px 0; width: min(280px, 100%); height: auto; display: block; }
+.prose .contact-links { display: flex; flex-wrap: wrap; gap: 20px; list-style: none !important; padding-left: 0 !important; }
+.prose .contact-links li { margin: 0; }
 
-/* Subtle gradient + grid pattern for depth */
-.noise {
-  background-image:
-    radial-gradient(ellipse 80% 50% at 20% 30%, rgba(29, 78, 216, 0.04) 0%, transparent 60%),
-    radial-gradient(ellipse 60% 40% at 80% 70%, rgba(29, 78, 216, 0.02) 0%, transparent 50%),
-    linear-gradient(rgba(10, 14, 20, 0.02) 1px, transparent 1px),
-    linear-gradient(90deg, rgba(10, 14, 20, 0.02) 1px, transparent 1px);
-  background-size: 100% 100%, 100% 100%, 32px 32px, 32px 32px;
+@media (max-width: 520px) {
+  .index-page { width: min(100% - 44px, 420px); padding-top: max(60px, 14vh); }
+  .reading-page { width: min(100% - 44px, 620px); }
+  .index-link { min-height: 34px; }
 }
 
-/* Hide browser's default details marker */
-details > summary::-webkit-details-marker {
-  display: none;
+@media (min-height: 840px) {
+  .index-page { padding-top: 24vh; }
 }
 
-/* ---------------------------------------------------------------------------
-   Liquid Glass (Apple-inspired)
-   Translucent, blurred panels with a light edge, a diagonal sheen, and a
-   multi-layer shadow so they feel lifted above the content. Use point-wise
-   (navbar, chips, project cards, media placeholders) — never as a full-page
-   background, both for performance and so the effect stays special.
-   --------------------------------------------------------------------------- */
-.glass {
-  position: relative;
-  background: rgba(255, 255, 255, 0.55);
-  -webkit-backdrop-filter: blur(24px) saturate(160%);
-  backdrop-filter: blur(24px) saturate(160%);
-  border: 1px solid rgba(255, 255, 255, 0.5);
-  border-radius: 28px;
-  box-shadow:
-    inset 0 1px 0 rgba(255, 255, 255, 0.65),
-    0 1px 1px rgba(15, 23, 42, 0.04),
-    0 10px 28px rgba(15, 23, 42, 0.08),
-    0 28px 56px rgba(15, 23, 42, 0.06);
-}
-
-/* Diagonal top-left sheen / highlight */
-.glass::before {
-  content: "";
-  position: absolute;
-  inset: 0;
-  border-radius: inherit;
-  background: linear-gradient(
-    135deg,
-    rgba(255, 255, 255, 0.45) 0%,
-    rgba(255, 255, 255, 0) 42%
-  );
-  opacity: 0.9;
-  pointer-events: none;
-}
-
-/* Smaller glass treatment for chips / badges */
-.glass-chip {
-  background: rgba(255, 255, 255, 0.6);
-  -webkit-backdrop-filter: blur(12px) saturate(150%);
-  backdrop-filter: blur(12px) saturate(150%);
-  border: 1px solid rgba(255, 255, 255, 0.6);
-  box-shadow:
-    inset 0 1px 0 rgba(255, 255, 255, 0.6),
-    0 1px 2px rgba(15, 23, 42, 0.05),
-    0 6px 16px rgba(15, 23, 42, 0.05);
-}
-
-/* Soft blurred colour blobs that sit behind glass and glow through it. */
-.blob {
-  position: absolute;
-  border-radius: 9999px;
-  filter: blur(64px);
-  opacity: 0.5;
-  pointer-events: none;
-}
-
-/* Pointer-reactive tilt (max ±3deg) — disabled when reduced motion is set. */
-.tilt {
-  transform: perspective(900px) rotateX(0deg) rotateY(0deg);
-  transform-style: preserve-3d;
-}
-
-@media (prefers-reduced-motion: reduce) {
-  html {
-    scroll-behavior: auto;
-  }
-  .tilt {
-    transform: none !important;
-    transition: none !important;
-  }
+@media print {
+  :root { color-scheme: light; --paper: #ffffff; --ink: #000000; --quiet: #444444; --line: #cccccc; --link: #000000; }
+  .reading-page { width: 100%; padding: 0; }
+  .back-nav { display: none; }
+  .prose .entry-list li { break-inside: avoid; }
+  .prose a { text-decoration: none; }
 }

@@ -1,72 +1,22 @@
-# Ramazan Akhmet Personal Website
+# Ramazan Akhmet — personal index
 
-Founder profile site for Ramazan Akhmet, built with Next.js App Router, TypeScript, and Tailwind CSS.
+A minimal personal website: the home page is only a name and links. Content lives on independent pages, with project case files under `/work/[slug]`.
 
-## Local development
+Built with Next.js, TypeScript and plain CSS (Tailwind remains available for legacy components).
+
+## Run and verify
 
 ```bash
-npm install
+npm ci
 npm run dev
-```
-
-## Production checks
-
-```bash
 npm run lint
 npm run build
 ```
 
-## Deploy on Vercel
+## Content
 
-1. Push the repository to GitHub.
-2. Go to Vercel.
-3. Import the GitHub repository.
-4. Framework preset: `Next.js`.
-5. Build command: `npm run build`.
-6. Output directory: leave default.
-7. Add environment variable:
-   - `NEXT_PUBLIC_SITE_URL = your production domain`
-8. Deploy.
+Edit `data/site.ts` for homepage links, public contact links, projects, and recognition. The About, Now, and Résumé pages are under `app/`. The résumé is a readable, printable HTML page; the legacy PDF is not linked because it was a placeholder. No personal statistics or age appear on the landing page.
 
-## After deployment
+## Deploy
 
-1. Update `NEXT_PUBLIC_SITE_URL` to the final Vercel or custom domain.
-2. Redeploy.
-3. Test the Open Graph preview on LinkedIn, Telegram, WhatsApp, and X/Twitter.
-
-## Local production test
-
-```bash
-npm install
-npm run build
-npm run start
-```
-
-Then open:
-
-```text
-http://localhost:3000
-```
-
-## Vercel CLI troubleshooting
-
-```bash
-npm i -g vercel
-vercel login
-vercel link
-vercel --prod
-```
-
-If the deployment URL works but `ramazanakhmet.vercel.app` does not, set the alias:
-
-```bash
-vercel alias set <DEPLOYMENT_URL> ramazanakhmet.vercel.app
-```
-
-Useful checks:
-
-```bash
-vercel domains ls
-vercel project ls
-vercel ls
-```
+Deploy via Vercel using the existing GitHub integration. Configure `NEXT_PUBLIC_SITE_URL` to the canonical production URL. Preview a branch deployment before merging into `main`.
